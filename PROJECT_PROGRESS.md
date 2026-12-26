@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-26
 **Repository:** https://github.com/fakten60-svg/OpenKit
 **Default branch:** `main`
-**Release in progress:** 1.1.0 (20 tools)
+**Current release:** 1.1.0 (20 tools); code is pushed to `main` as `379515a`, GitHub release not yet created
 
 This file is a handoff record for maintainers and for any later automated session. It states what is verified and what is still open.
 
@@ -18,8 +18,10 @@ This file is a handoff record for maintainers and for any later automated sessio
 | Dependency audit (`npm audit`) | Pass | 0 known vulnerabilities. Safe transitive overrides are in `package.json`. |
 | Browser verification | Pass | All 20 tools were exercised in a real browser against the production build, including error and empty states that apply. Home search, command palette, focus return, theme toggle and persistence, downloads, copying, and mobile overflow at 390 px were checked. |
 | Production server | Running locally | `http://127.0.0.1:3000` serves the current `.next` build in this workspace only. This is not a public URL. |
+| GitHub push and CI | Pass | 1.1.0 code commit `379515a` is on `main`; CI run [52027986673](https://github.com/fakten60-svg/OpenKit/actions/runs/52027986673) passed. Later documentation commits do not change code. |
+| Dependabot pull requests | 5 open | PRs #1–#5 were opened automatically after the first push: major bumps for `actions/checkout`, `actions/setup-node`, `@types/node`, TypeScript, and ESLint. None are merged; review compatibility before merging. |
 | Public deployment | **Not done** | No hosting credentials are available in the workspace. |
-| GitHub release | **Not created** | No GitHub API token or `gh` CLI is available in the workspace. The owner must create `v1.1.0` after the push. |
+| GitHub release | **Not created** | No GitHub API token or `gh` CLI is available in the workspace. The owner must create `v1.1.0` now that the code is pushed and CI is green. |
 
 ## Completed
 
@@ -37,6 +39,7 @@ This file is a handoff record for maintainers and for any later automated sessio
 - **Documentation and community files:** rewrote `README.md`; added `CHANGELOG.md`, `SECURITY.md`, `OPEN_SOURCE_READINESS.md`, `docs/DEPLOYMENT.md`, `docs/launch-drafts.md`, `.env.example`, and `.github/dependabot.yml`; updated `CONTRIBUTING.md`, issue templates, pull request template, and CI workflow.
 - **SEO metadata routes:** `src/app/robots.ts` and `src/app/sitemap.ts` use `NEXT_PUBLIC_SITE_URL`. The sitemap lists 1 + 20 URLs when the variable is set and is intentionally empty when it is unset.
 - **Version:** bumped to 1.1.0, description updated, lockfile synced.
+- **Release push:** commit `379515a` pushed to `main` on 2026-12-26; remote `refs/heads/main` matched locally; GitHub Actions CI (lint, typecheck, tests, build) passed in run 52027986673.
 - **Screenshots:** all 10 existing screenshots plus 2 new tool screenshots were recaptured from the current production build and reviewed.
 
 ## Remaining tasks and external blockers
@@ -46,8 +49,9 @@ This file is a handoff record for maintainers and for any later automated sessio
    - Follow `docs/DEPLOYMENT.md`. Set `NEXT_PUBLIC_SITE_URL` in the host before the production build.
    - After deployment, verify every item in the post-deployment checklist, then add the verified URL to `README.md`, `docs/DEPLOYMENT.md`, and `src/lib/site.ts` if desired.
 2. **GitHub maintenance (owner action, no API token in workspace).**
-   - Create release `v1.1.0` with notes from `CHANGELOG.md` after the push and green CI.
-   - Add a repository description and topics for discoverability.
+   - Create release `v1.1.0` with notes from `CHANGELOG.md`; the code is pushed and CI is green.
+   - Review Dependabot PRs #1–#5. They are major-version bumps (ESLint 10, TypeScript 7, `@types/node` 26, `actions/checkout` 7, `actions/setup-node` 7). Merge only after checking that `eslint-config-next` 16 supports ESLint 10 and that Next.js 16.5 supports TypeScript 7; otherwise close or pin to compatible versions.
+   - Add repository topics for discoverability and a homepage URL after deployment. The description is already set.
    - Enable GitHub private vulnerability reporting, as described in `SECURITY.md`, and add branch protection for `main` if desired.
 3. **Claude for Open Source (blocked by eligibility, not code).**
    - Current conclusion: **not eligible**. The owner's GitHub account was created on 2026-09-19, so it does not meet the two-year general requirement until about 2028-09-19. No Maintainer Track threshold is met, and the project does not yet meet the discretionary Ecosystem Impact bar.
@@ -97,6 +101,6 @@ Useful file locations:
 
 ## Next immediate steps
 
-1. Commit and push the 1.1.0 work to `main`, then confirm GitHub Actions is green for that commit.
-2. Create the `v1.1.0` GitHub release and deploy with the owner's hosting account.
-3. Set `NEXT_PUBLIC_SITE_URL`, verify the public URL with the deployment checklist, and post the launch drafts only where community rules allow and after owner approval.
+1. Create the `v1.1.0` GitHub release from `CHANGELOG.md`, and review the five open Dependabot PRs.
+2. Deploy with the owner's hosting account and set `NEXT_PUBLIC_SITE_URL`.
+3. Verify the public URL with the deployment checklist, then record it in the docs and post the launch drafts only where community rules allow and after owner approval.
