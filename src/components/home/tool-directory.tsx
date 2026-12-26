@@ -67,8 +67,8 @@ export function ToolDirectory() {
               Pick a tool. Get it done.
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted sm:text-base">
-              Fifteen focused tools for the small jobs that slow you down. Search by name, or browse
-              the collection.
+              {tools.length} focused tools for the small jobs that slow you down. Search by name, or
+              browse the collection.
             </p>
           </div>
           <div className="hidden items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted sm:flex">

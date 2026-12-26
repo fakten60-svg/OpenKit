@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Eye, FileText, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
@@ -42,13 +42,8 @@ const SAMPLE_MARKDOWN = [
 
 export default function MarkdownPreview() {
   const [markdown, setMarkdown] = useState(SAMPLE_MARKDOWN);
-  const [html, setHtml] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    setHtml(renderSafeMarkdown(markdown));
-  }, [markdown]);
-
+  const html = useMemo(() => renderSafeMarkdown(markdown), [markdown]);
   const stats = useMemo(() => getMarkdownStats(markdown), [markdown]);
   const isEmpty = markdown.trim() === "";
 

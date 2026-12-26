@@ -28,7 +28,7 @@ export default function Base64EncoderDecoder() {
       const output =
         mode === "encode"
           ? encodeBase64(input, urlSafe)
-          : decodeBase64(input, urlSafe);
+          : decodeBase64(input);
       return { output, error: null as string | null };
     } catch (error) {
       return {

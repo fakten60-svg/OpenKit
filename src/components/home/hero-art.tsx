@@ -1,4 +1,5 @@
 import { Fingerprint, Hash } from "lucide-react";
+import { tools } from "@/lib/tools";
 
 const P = "text-[#809489]";
 const KEY = "text-[#8ecbff]";
@@ -49,7 +50,7 @@ export function HeroArt() {
               {"  "}
               <span className={KEY}>&quot;tools&quot;</span>
               <span className={P}>: </span>
-              <span className={NUM}>15</span>
+              <span className={NUM}>{tools.length}</span>
               <span className={P}>,</span>
               {"\n"}
               {"  "}

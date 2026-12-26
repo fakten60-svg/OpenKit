@@ -28,15 +28,19 @@ export default function UuidGenerator() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      setUuids(generateUuids(DEFAULT_COUNT));
-    } catch (generationError) {
-      setError(
-        generationError instanceof Error
-          ? generationError.message
-          : "Could not generate UUIDs in this browser.",
-      );
-    }
+    const timer = window.setTimeout(() => {
+      try {
+        setUuids(generateUuids(DEFAULT_COUNT));
+      } catch (generationError) {
+        setError(
+          generationError instanceof Error
+            ? generationError.message
+            : "Could not generate UUIDs in this browser.",
+        );
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const formatted = useMemo(

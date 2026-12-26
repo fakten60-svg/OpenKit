@@ -59,7 +59,7 @@ body:
       options:
         - label: This tool can run fully in the browser with no uploads or third-party data sharing.
           required: true
-        - label: This tool is not already in DevKit's list of 15 tools.
+        - label: This tool is not already in DevKit's current tool list.
           required: true
         - label: I would be willing to help implement or test this tool.
           required: false

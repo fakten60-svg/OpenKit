@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { CornerDownLeft, Search, SearchX, X } from "lucide-react";
 import { ToolIcon } from "@/components/tools/tool-icons";
 import { OPEN_SEARCH_EVENT } from "@/components/site-header";
@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 
 export function CommandPalette() {
   const router = useRouter();
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -31,6 +30,7 @@ export function CommandPalette() {
 
   useEffect(() => {
     const onOpenEvent = () => openPalette();
+    const onNavigate = () => setOpen(false);
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -54,16 +54,14 @@ export function CommandPalette() {
     };
 
     window.addEventListener(OPEN_SEARCH_EVENT, onOpenEvent);
+    window.addEventListener("popstate", onNavigate);
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener(OPEN_SEARCH_EVENT, onOpenEvent);
+      window.removeEventListener("popstate", onNavigate);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
-
-  useEffect(() => {
-    close();
-  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -175,7 +173,7 @@ export function CommandPalette() {
             aria-autocomplete="list"
             aria-activedescendant={activeResult ? `command-option-${activeResult.slug}` : undefined}
             aria-label="Search tools"
-            placeholder="Search 15 tools…"
+            placeholder={`Search ${tools.length} tools…`}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);

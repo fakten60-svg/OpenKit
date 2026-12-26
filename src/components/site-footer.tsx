@@ -14,6 +14,7 @@ const POPULAR_TOOLS = [
 const PROJECT_LINKS = [
   { href: siteConfig.github, label: "GitHub repository", external: true },
   { href: `${siteConfig.github}/blob/main/CONTRIBUTING.md`, label: "Contributing guide", external: true },
+  { href: `${siteConfig.github}/blob/main/SECURITY.md`, label: "Security policy", external: true },
   { href: siteConfig.githubNewIssue, label: "Report an issue", external: true },
   { href: `${siteConfig.github}/blob/main/LICENSE`, label: "MIT License", external: true },
 ];

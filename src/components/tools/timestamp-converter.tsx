@@ -122,25 +122,34 @@ export default function TimestampConverter() {
   const [timeZone, setTimeZone] = useState("your local time zone");
 
   useEffect(() => {
-    const current = Date.now();
-    setNow(current);
-    setTimestampInput(String(Math.floor(current / 1000)));
-    setDateInput(toLocalDateTimeInput(new Date(current)));
-    try {
-      setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || "your local time zone");
-    } catch {
-      setTimeZone("your local time zone");
-    }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      const current = Date.now();
+      setNow(current);
+      setTimestampInput(String(Math.floor(current / 1000)));
+      setDateInput(toLocalDateTimeInput(new Date(current)));
+      try {
+        setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone || "your local time zone");
+      } catch {
+        setTimeZone("your local time zone");
+      }
+    }, 0);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   const timestampResult = useMemo(() => {
-    if (timestampInput.trim() === "") {
+    if (now === 0 || timestampInput.trim() === "") {
       return { data: null, error: null as string | null };
     }
 
     try {
       return {
-        data: convertTimestamp(timestampInput, unit, now || Date.now()),
+        data: convertTimestamp(timestampInput, unit, now),
         error: null as string | null,
       };
     } catch (error) {
@@ -152,13 +161,13 @@ export default function TimestampConverter() {
   }, [now, timestampInput, unit]);
 
   const dateResult = useMemo(() => {
-    if (dateInput.trim() === "") {
+    if (now === 0 || dateInput.trim() === "") {
       return { data: null, error: null as string | null };
     }
 
     try {
       const date = parseLocalDateInput(dateInput);
-      return { data: dateToTimestamp(date, now || Date.now()), error: null as string | null };
+      return { data: dateToTimestamp(date, now), error: null as string | null };
     } catch (error) {
       return {
         data: null,

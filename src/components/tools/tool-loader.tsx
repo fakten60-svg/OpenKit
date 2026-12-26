@@ -39,6 +39,11 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "url-encoder-decoder": lazyTool(() => import("./url-encoder-decoder")),
   "word-counter": lazyTool(() => import("./word-counter")),
   "hash-generator": lazyTool(() => import("./hash-generator")),
+  "color-converter": lazyTool(() => import("./color-converter")),
+  "text-case-converter": lazyTool(() => import("./text-case-converter")),
+  "diff-checker": lazyTool(() => import("./diff-checker")),
+  "html-entity-encoder-decoder": lazyTool(() => import("./html-entity-encoder-decoder")),
+  "unix-permissions-converter": lazyTool(() => import("./unix-permissions-converter")),
 };
 
 export function ToolLoader({ slug }: { slug: string }) {

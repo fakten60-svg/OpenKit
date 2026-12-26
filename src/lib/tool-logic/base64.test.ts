@@ -25,14 +25,14 @@ describe("Base64 logic", () => {
     expect(standard).toMatch(/[+/]/);
     expect(urlSafe).not.toMatch(/[+/=]/);
     expect(decodeBase64(urlSafe)).toBe(source);
-    expect(decodeBase64(urlSafe, true)).toBe(source);
+    expect(decodeBase64(urlSafe)).toBe(source);
   });
 
   it("round-trips arbitrary Unicode text", () => {
     const samples = ["Καλημέρα κόσμε", "こんにちは世界", "مرحبا بالعالم", "emoji 🧪🔐✨", "line\nbreak\ttab"];
     for (const sample of samples) {
       expect(decodeBase64(encodeBase64(sample))).toBe(sample);
-      expect(decodeBase64(encodeBase64(sample, true), true)).toBe(sample);
+      expect(decodeBase64(encodeBase64(sample, true))).toBe(sample);
     }
   });
 

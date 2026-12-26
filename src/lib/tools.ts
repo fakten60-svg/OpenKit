@@ -16,7 +16,12 @@ export type ToolIconName =
   | "clock"
   | "link"
   | "type"
-  | "hash";
+  | "hash"
+  | "case-sensitive"
+  | "file-diff"
+  | "palette"
+  | "terminal"
+  | "code-xml";
 
 export interface ToolDefinition {
   slug: string;
@@ -245,6 +250,21 @@ export const tools: ToolDefinition[] = [
     ],
   },
   {
+    slug: "color-converter",
+    name: "Color Converter",
+    tagline: "Convert HEX, RGB, HSL, and HSV colors and check contrast.",
+    description:
+      "Enter a color in HEX, RGB, or HSL and see it as HEX, RGB, HSL, and HSV. Check WCAG contrast against white and black before you ship a palette. Parsing and math run in your browser.",
+    category: "data",
+    icon: "palette",
+    keywords: ["color", "colour", "hex", "rgb", "hsl", "hsv", "contrast", "wcag", "converter"],
+    tips: [
+      "Alpha values appear in 8-digit HEX, rgba(), and hsla() output.",
+      "Contrast targets are 4.5:1 for normal text (AA) and 3:1 for large text (AA).",
+      "Alpha is blended over the background before contrast is measured.",
+    ],
+  },
+  {
     slug: "url-encoder-decoder",
     name: "URL Encoder / Decoder",
     tagline: "Encode or decode URLs and query components safely.",
@@ -275,6 +295,36 @@ export const tools: ToolDefinition[] = [
     ],
   },
   {
+    slug: "text-case-converter",
+    name: "Text Case Converter",
+    tagline: "Convert phrases and identifiers between nine text cases.",
+    description:
+      "Turn a phrase or identifier into camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, Sentence case, lower case, or UPPER CASE. All nine styles update as you type in your browser.",
+    category: "text",
+    icon: "case-sensitive",
+    keywords: ["text", "case", "camelcase", "pascalcase", "snake_case", "kebab-case", "title case", "convert"],
+    tips: [
+      "Spaces, hyphens, and underscores are replaced by the separator of the chosen style.",
+      "camelCase, PascalCase, and acronyms such as XMLHttpRequest are split into words.",
+      "lower case and UPPER CASE keep punctuation as written.",
+    ],
+  },
+  {
+    slug: "diff-checker",
+    name: "Diff Checker",
+    tagline: "Compare two texts line by line and see exactly what changed.",
+    description:
+      "Paste an original text and a changed text to get a line-by-line comparison. Added and removed lines are highlighted with line numbers, and you can copy or download the result as a unified diff.",
+    category: "text",
+    icon: "file-diff",
+    keywords: ["diff", "compare", "text diff", "difference", "changes", "patch", "unified diff"],
+    tips: [
+      "Line endings (CRLF and LF) and a single trailing newline are ignored.",
+      "Comparisons accept up to 2,000 lines on each side to stay responsive.",
+      "Copy or download the unified diff to share the changes as a patch.",
+    ],
+  },
+  {
     slug: "hash-generator",
     name: "Hash Generator",
     tagline: "Generate MD5, SHA-1, SHA-2, and SHA-3 hashes locally.",
@@ -287,6 +337,36 @@ export const tools: ToolDefinition[] = [
       "MD5 and SHA-1 are not safe for passwords or signatures.",
       "The same text always produces the same hash.",
       "Input is hashed as UTF-8 bytes.",
+    ],
+  },
+  {
+    slug: "html-entity-encoder-decoder",
+    name: "HTML Entity Encoder / Decoder",
+    tagline: "Escape special characters as HTML entities or decode them back.",
+    description:
+      "Escape characters such as <, >, &, and quotes for safe HTML output, or decode entity-encoded text back to readable characters. Choose basic escaping, named entities, or decimal numeric references.",
+    category: "encode",
+    icon: "code-xml",
+    keywords: ["html", "entity", "entities", "escape", "unescape", "encode", "decode", "amp", "nbsp"],
+    tips: [
+      "Basic mode escapes only & < > \" and '.",
+      "Named mode uses common named entities and decimal codes for other characters.",
+      "Unknown named entities stay unchanged. Invalid numeric codes become the replacement character.",
+    ],
+  },
+  {
+    slug: "unix-permissions-converter",
+    name: "Unix Permissions Converter",
+    tagline: "Convert chmod octal modes and rwxr-xr-x symbols in both directions.",
+    description:
+      "Translate Unix file permissions between octal modes such as 755 or 4755 and symbolic forms such as rwxr-xr-x or rwsr-xr-x. See owner, group, other, and special bits, then copy the chmod command.",
+    category: "encode",
+    icon: "terminal",
+    keywords: ["unix", "linux", "chmod", "permissions", "octal", "symbolic", "rwx", "setuid", "sticky"],
+    tips: [
+      "Four-digit modes set special bits: setuid (4), setgid (2), and sticky (1).",
+      "A lowercase s or t means execute is also set. Uppercase S or T means it is not.",
+      "Type either form. Octal digits and symbolic strings are detected automatically.",
     ],
   },
 ];

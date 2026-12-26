@@ -7,6 +7,11 @@ import { cn, copyToClipboard } from "@/lib/utils";
 
 type CopyState = "idle" | "copied" | "error";
 
+interface CopyFeedback {
+  text: string;
+  state: "copied" | "error";
+}
+
 interface CopyButtonProps extends Omit<ButtonProps, "onClick" | "children"> {
   text: string;
   label?: string;
@@ -26,26 +31,28 @@ export function CopyButton({
   className,
   ...props
 }: CopyButtonProps) {
-  const [state, setState] = useState<CopyState>("idle");
+  const [feedback, setFeedback] = useState<CopyFeedback | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setState("idle");
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
-  }, [text]);
+  }, []);
+
+  const state: CopyState = feedback && feedback.text === text ? feedback.state : "idle";
 
   const handleCopy = async () => {
+    let nextState: CopyFeedback["state"] = "copied";
     try {
       await copyToClipboard(text);
-      setState("copied");
     } catch {
-      setState("error");
+      nextState = "error";
     }
 
+    setFeedback({ text, state: nextState });
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => setState("idle"), 1800);
+    timeoutRef.current = setTimeout(() => setFeedback(null), 1800);
   };
 
   const visibleLabel = state === "copied" ? copiedLabel : state === "error" ? "Copy failed" : label;

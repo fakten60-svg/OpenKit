@@ -30,15 +30,16 @@ export default function QrCodeGenerator() {
   const [level, setLevel] = useState<QrErrorCorrectionLevel>(DEFAULT_QR_OPTIONS.errorCorrectionLevel);
   const [dark, setDark] = useState(DEFAULT_QR_OPTIONS.dark);
   const [light, setLight] = useState(DEFAULT_QR_OPTIONS.light);
-  const [dataUrl, setDataUrl] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [result, setResult] = useState<{
+    key: string;
+    dataUrl: string;
+    error: string | null;
+  } | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const requestKey = `${size}|${margin}|${level}|${dark}|${light}|${text}`;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-
     const timer = window.setTimeout(async () => {
       try {
         const url = await generateQrDataUrl(text, {
@@ -48,21 +49,18 @@ export default function QrCodeGenerator() {
           dark,
           light,
         });
-        if (!cancelled) {
-          setDataUrl(url);
-          setError(null);
-        }
+        if (!cancelled) setResult({ key: requestKey, dataUrl: url, error: null });
       } catch (generationError) {
         if (!cancelled) {
-          setDataUrl("");
-          setError(
-            generationError instanceof QrToolError
-              ? generationError.message
-              : "Could not generate a QR code from this content.",
-          );
+          setResult({
+            key: requestKey,
+            dataUrl: "",
+            error:
+              generationError instanceof QrToolError
+                ? generationError.message
+                : "Could not generate a QR code from this content.",
+          });
         }
-      } finally {
-        if (!cancelled) setLoading(false);
       }
     }, 90);
 
@@ -70,7 +68,11 @@ export default function QrCodeGenerator() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [dark, level, light, margin, size, text]);
+  }, [dark, level, light, margin, requestKey, size, text]);
+
+  const loading = result?.key !== requestKey;
+  const dataUrl = result?.key === requestKey ? result.dataUrl : "";
+  const error = result?.key === requestKey ? result.error : null;
 
   const levelInfo = useMemo(
     () => QR_ERROR_LEVELS.find((item) => item.id === level),

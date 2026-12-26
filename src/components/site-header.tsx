@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search } from "lucide-react";
@@ -18,15 +18,25 @@ const NAV_LINKS = [
   { label: "Why DevKit", href: "/#why", match: (pathname: string) => pathname === "/" },
 ];
 
+function subscribeToPlatform() {
+  return () => {};
+}
+
+function getPlatformShortcut() {
+  return /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent) ? "⌘K" : "Ctrl K";
+}
+
+function getServerShortcut() {
+  return "⌘K";
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
-  const [shortcut, setShortcut] = useState("⌘K");
-
-  useEffect(() => {
-    if (!/Mac|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      setShortcut("Ctrl K");
-    }
-  }, []);
+  const shortcut = useSyncExternalStore(
+    subscribeToPlatform,
+    getPlatformShortcut,
+    getServerShortcut,
+  );
 
   const openSearch = () => {
     window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));

@@ -8,6 +8,7 @@ By taking part in this project, you agree to follow the [Code of Conduct](CODE_O
 
 - **Report a bug.** Open an issue with the [bug report form](https://github.com/fakten60-svg/OpenKit/issues/new/choose). Include steps to reproduce, what you expected, and what happened.
 - **Suggest a feature or a new tool.** Use the [feature request form](https://github.com/fakten60-svg/OpenKit/issues/new/choose) or the new tool form.
+- **Report a security issue privately.** Follow [SECURITY.md](SECURITY.md) instead of opening a public issue with exploit details or secrets.
 - **Improve the docs.** Clear examples, screenshots, and corrections are valuable.
 - **Send a pull request.** Fix an open issue or propose a focused improvement. For large changes, open an issue first so the approach can be discussed.
 
@@ -30,12 +31,13 @@ Open [http://localhost:3000](http://localhost:3000).
 Before opening a pull request, run:
 
 ```bash
+npm run lint
 npm run typecheck
 npm test
 npm run build
 ```
 
-All three checks must pass. GitHub Actions runs the same checks on pushes to `main` and on pull requests.
+All four checks must pass. GitHub Actions runs the same checks on pushes to `main` and on pull requests. You can also run `npm run check` to run all four in order.
 
 ## Project conventions
 
@@ -66,21 +68,22 @@ All three checks must pass. GitHub Actions runs the same checks on pushes to `ma
 
 - Write TypeScript with strict types. Avoid `any` and unnecessary type assertions.
 - Follow the existing formatting in the repository: double quotes, 2-space indentation, and trailing commas in multi-line structures.
+- Run `npm run lint` and fix every warning or error. Do not disable lint rules to silence a problem; fix the cause or explain why a rule must change in the pull request.
 - Keep components small and focused. Use comments only where the code cannot explain itself.
 - Do not commit generated output such as `.next/`, `node_modules/`, or `*.tsbuildinfo`.
 - Do not include secrets, tokens, or personal data in code, tests, screenshots, or issues.
 
 ## Adding a new tool
 
-DevKit currently ships 15 tools, and the home page count is driven by the catalog. Adding a tool takes a few connected steps:
+DevKit currently ships 20 tools. Counts in the interface, metadata, and docs are driven by the catalog or updated with it. Adding a tool takes a few connected steps:
 
 1. **Add pure logic and tests.** Create `src/lib/tool-logic/<tool>.ts` with exported functions and error types. Add `src/lib/tool-logic/<tool>.test.ts` covering normal cases, edge cases, and invalid input.
 2. **Add catalog metadata.** Add an entry to `tools` in `src/lib/tools.ts` with `slug`, `name`, `tagline`, `description`, `category`, `icon`, `keywords`, and `tips`. Search, category counts, related tools, and page metadata read from this catalog.
 3. **Build the interface.** Create `src/components/tools/<slug>.tsx` and export it as the default component. Reuse `CopyButton`, `Button`, `Switch`, `Segmented`, `Select`, and the panel/code-area classes where they fit.
 4. **Register the tool.** Add a lazy import for the slug in `src/components/tools/tool-loader.tsx`. If you need a new icon, add it to `ToolIconName` in `src/lib/tools.ts` and map it in `src/components/tools/tool-icons.tsx`.
-5. **Check the details.** Make sure the tool has validation, error handling, copy or download actions where useful, and works on mobile and in both themes.
-6. **Update the docs.** Add the tool to the table in `README.md` and to the feature list if needed. If a tool is replaced or removed, update all references.
-7. **Run the checks.** Run `npm run typecheck`, `npm test`, and `npm run build`, then try the tool in a browser with the development server.
+5. **Check the details.** Make sure the tool has validation, error handling, copy or download actions where useful, and works on mobile and in both themes. Test realistic, unusual, and invalid input.
+6. **Update the docs.** Add the tool to the table in `README.md` and to the test counts there. Update `CHANGELOG.md` under the next release. If a tool is replaced or removed, update all references.
+7. **Run the checks.** Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`, then try the tool in a browser with the development server.
 
 New tools should fit one of the existing categories (`data`, `encode`, `generate`, `text`) or explain why a new category is needed.
 

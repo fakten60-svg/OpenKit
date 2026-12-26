@@ -4,6 +4,7 @@ import { GithubIcon } from "@/components/github-icon";
 import { HeroArt } from "@/components/home/hero-art";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
+import { tools } from "@/lib/tools";
 
 const TRUST_POINTS = ["No account needed", "Data stays on your device", "MIT licensed"];
 
@@ -23,7 +24,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            15 free tools <span className="text-border-strong">/</span> Open source
+            {tools.length} free tools <span className="text-border-strong">/</span> Open source
           </div>
 
           <h1
@@ -47,8 +48,9 @@ export function Hero() {
             className="animate-rise mt-7 max-w-xl text-[16px] leading-relaxed text-muted sm:text-[17.5px]"
             style={{ animationDelay: "140ms" }}
           >
-            DevKit gives you 15 everyday developer tools in one clean, fast workspace. Format, convert,
-            generate, and check — all inside your browser. No sign-up, no uploads, no limits.
+            DevKit gives you {tools.length} everyday developer tools in one clean, fast workspace.
+            Format, convert, generate, and check — all inside your browser. No sign-up, no uploads,
+            no limits.
           </p>
 
           <div

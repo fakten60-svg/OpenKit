@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { tools } from "@/lib/tools";
 
 export default function NotFound() {
   return (
@@ -37,7 +38,7 @@ export default function NotFound() {
           This page is not in the toolkit.
         </h1>
         <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
-          The link may be old or mistyped. Head back home to browse all 15 tools.
+          The link may be old or mistyped. Head back home to browse all {tools.length} tools.
         </p>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">

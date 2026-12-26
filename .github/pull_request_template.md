@@ -30,6 +30,7 @@
 
 ## Checklist
 
+- [ ] `npm run lint` passes.
 - [ ] `npm run typecheck` passes.
 - [ ] `npm test` passes.
 - [ ] `npm run build` passes.

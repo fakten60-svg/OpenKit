@@ -39,7 +39,7 @@ function decodeSegment(segment: string, label: "header" | "payload"): string {
   }
 
   try {
-    return decodeBase64(segment, true);
+    return decodeBase64(segment);
   } catch {
     throw new JwtError(`The token ${label} is not valid Base64URL.`);
   }

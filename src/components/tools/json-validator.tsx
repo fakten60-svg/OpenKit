@@ -17,7 +17,7 @@ import { byteLength, cn, formatBytes, formatNumber } from "@/lib/utils";
 const SAMPLE_JSON = `{
   "service": "devkit",
   "valid": true,
-  "tools": 15,
+  "tools": 20,
   "signupRequired": false,
   "tags": ["json", "validator", "local"]
 }`;

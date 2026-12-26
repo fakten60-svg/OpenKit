@@ -50,7 +50,7 @@ export function encodeBase64(input: string, urlSafe = false): string {
   return bytesToBase64(bytes, urlSafe);
 }
 
-export function decodeBase64(input: string, _urlSafe = false): string {
+export function decodeBase64(input: string): string {
   if (typeof input !== "string") {
     throw new Base64Error("Input must be text.");
   }

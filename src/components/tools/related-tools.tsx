@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ToolIcon } from "@/components/tools/tool-icons";
-import type { ToolDefinition } from "@/lib/tools";
+import { tools, type ToolDefinition } from "@/lib/tools";
 
 export function RelatedTools({ related }: { related: ToolDefinition[] }) {
   if (related.length === 0) return null;
@@ -16,7 +16,7 @@ export function RelatedTools({ related }: { related: ToolDefinition[] }) {
           href="/#tools"
           className="inline-flex items-center gap-1.5 rounded-sm text-xs font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          Browse all 15
+          Browse all {tools.length}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
