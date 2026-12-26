@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/fakten60-svg/OpenKit/blob/main/CONTRIBUTING.md
+    about: Setup steps, coding conventions, and how to add a new tool.
+  - name: Code of Conduct
+    url: https://github.com/fakten60-svg/OpenKit/blob/main/CODE_OF_CONDUCT.md
+    about: Community standards for all project spaces.

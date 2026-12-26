@@ -1,0 +1,48 @@
+{
+  "name": "devkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fast, private, open-source collection of 15 developer tools that run in your browser.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "clsx": "^2.1.1",
+    "csso": "^5.0.5",
+    "geist": "^1.10.0",
+    "isomorphic-dompurify": "^4.10.0",
+    "js-beautify": "^2.0.3",
+    "lucide-react": "^1.96.0",
+    "marked": "^18.4.4",
+    "next": "16.5.3",
+    "next-themes": "^0.4.6",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "terser": "^5.51.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/csso": "^5.0.5",
+    "@types/js-beautify": "^1.14.3",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

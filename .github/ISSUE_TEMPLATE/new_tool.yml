@@ -1,0 +1,65 @@
+name: New tool suggestion
+description: Suggest a new browser-based tool for DevKit.
+title: "[New tool]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new tool. DevKit tools must run fully in the browser and must not upload user data.
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool name
+      placeholder: "e.g. YAML Formatter"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Best category
+      options:
+        - Data
+        - Encode & hash
+        - Generate
+        - Text & code
+        - New category
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What should the tool do?
+      description: Describe the main job of the tool and the controls it needs.
+      placeholder: "Paste YAML, see it formatted, validate syntax, copy the result..."
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and output
+      description: Show a small example that explains the expected result.
+      placeholder: |
+        Input:
+        ...
+        Output:
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or existing tools
+      description: Is there another tool that does this? What should be different?
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Requirements
+      options:
+        - label: This tool can run fully in the browser with no uploads or third-party data sharing.
+          required: true
+        - label: This tool is not already in DevKit's list of 15 tools.
+          required: true
+        - label: I would be willing to help implement or test this tool.
+          required: false
