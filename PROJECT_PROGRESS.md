@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-27
 **Repository:** https://github.com/fakten60-svg/OpenKit
 **Default branch:** `main`
-**Current release:** 1.1.0 (20 tools); code is pushed to `main`, GitHub release not yet created
+**Current release:** 1.1.1 (20 tools); code is pushed to `main`, GitHub release not yet created
 
 This file is a handoff record for maintainers and for any later automated session. It states what is verified and what is still open.
 
@@ -14,16 +14,16 @@ This file is a handoff record for maintainers and for any later automated sessio
 | Lint (`npm run lint`) | Pass | ESLint 10 flat config with `eslint-config-next` (Core Web Vitals + TypeScript). No rules disabled. ESLint loads the TypeScript 6.0.2 API through the `typescript` alias (`@typescript/typescript6`). |
 | Typecheck (`npm run typecheck`) | Pass | `tsc --noEmit` with TypeScript 7.1.2 (`@typescript/native`), strict TypeScript. |
 | Unit tests (`npm test`) | Pass | 20 test files, 148 tests. |
-| End-to-end tests (`npm run test:e2e`) | Pass | 84 Playwright tests in Chromium, Firefox, and WebKit (desktop plus 390 × 844 mobile projects for each browser) passed locally in CI mode (84 passed in 3.4 min, no retries) and in GitHub Actions run 52133819725. Covers home search, command palette, all 20 tools, and mobile layout. |
-| Playwright E2E in CI | Pass | CI run [52133819725](https://github.com/fakten60-svg/OpenKit/actions/runs/52133819725) on commit `8b096b7` passed. Install Playwright browsers (Chromium, Firefox, and WebKit) and Run end-to-end tests both succeeded; report upload is skipped on success. |
+| End-to-end tests (`npm run test:e2e`) | Pass | 84 Playwright tests in Chromium, Firefox, and WebKit (desktop plus 390 × 844 mobile projects for each browser) passed locally in CI mode for 1.1.1 (84 passed in 2.6 min, no retries, 2026-12-27) and in GitHub Actions run 52143133401. Covers home search, command palette, all 20 tools, and mobile layout. |
+| Playwright E2E in CI | Pass | CI run [52143133401](https://github.com/fakten60-svg/OpenKit/actions/runs/52143133401) on commit `39d50d8` passed. Install Playwright browsers (Chromium, Firefox, and WebKit) and Run end-to-end tests both succeeded; report upload is skipped on success. |
 | Production build (`npm run build`) | Pass | 26 static pages generated: home, 20 tool pages, icon, robots.txt, sitemap.xml, and the not-found route. |
-| Dependency audit (`npm audit`) | Pass | 0 known vulnerabilities. Safe transitive overrides are in `package.json`. |
-| Browser verification | Pass | All 20 tools were exercised manually in a browser against the production build, including error and empty states. The automated Playwright suite now covers all 20 tools plus home search, command palette, focus return, downloads, sanitization, and mobile overflow at 390 px in Chromium, Firefox, and WebKit. |
-| Production server | Running locally | `http://127.0.0.1:3000` serves the current `.next` build in this workspace only. This is not a public URL. |
-| GitHub push and CI | Pass | Revert commit `8b096b7` is on `main`; CI run [52133819725](https://github.com/fakten60-svg/OpenKit/actions/runs/52133819725) passed lint, typecheck, unit tests, build, and Playwright E2E in Chromium, Firefox, and WebKit. A follow-up docs commit records this result. |
+| Dependency audit (`npm audit`) | Pass | 0 known vulnerabilities (re-run 2026-12-27). Safe transitive overrides are in `package.json`. |
+| Browser verification | Pass | All 20 tools were exercised manually in a browser against the production build, including error and empty states. The automated Playwright suite now covers all 20 tools plus home search, command palette, focus return, downloads, sanitization, and mobile overflow at 390 px in Chromium, Firefox, and WebKit. Light-mode screenshots were recaptured from the 1.1.1 production build and reviewed (home, JSON Formatter, Color Converter, command palette, mobile layouts); dark screenshots are unchanged. |
+| Production server | Running locally | `http://127.0.0.1:3000` serves the 1.1.1 production build in this workspace only. `/`, tool pages, `/robots.txt`, `/sitemap.xml`, and `/icon.svg` return 200; unknown routes return 404; security headers are present; the light-mode `theme-color` is `#ffffff`. This is not a public URL. |
+| GitHub push and CI | Pass | Release-prep commit `39d50d8` (1.1.1) is on `main`; CI run [52143133401](https://github.com/fakten60-svg/OpenKit/actions/runs/52143133401) passed lint, typecheck, unit tests, build, and Playwright E2E in Chromium, Firefox, and WebKit. A follow-up docs commit records this result. |
 | Dependabot pull requests | 0 open | PRs #1–#5 merged: `actions/setup-node` 7, `actions/checkout` 7, `@types/node` 26.6.12, ESLint 10.17.0, and TypeScript 7.1.2. TypeScript 7 runs `tsc`; ESLint uses the TypeScript 6 API through npm aliases (`@typescript/native` for `tsc` 7.1.2, `typescript` for `@typescript/typescript6` 6.0.2). CI run [52107417304](https://github.com/fakten60-svg/OpenKit/actions/runs/52107417304) passed after the merges. |
 | Public deployment | **Not done** | No hosting credentials are available in the workspace. |
-| GitHub release | **Not created** | No GitHub API token or `gh` CLI is available in the workspace. The owner must create `v1.1.0` now that the code is pushed and CI is green. |
+| GitHub release | **Not created** | No GitHub API token or `gh` CLI is available in the workspace. The owner must create `v1.1.1` now that the code is pushed and CI is green. |
 
 ## Completed
 
@@ -47,6 +47,8 @@ This file is a handoff record for maintainers and for any later automated sessio
 - **Dependency updates:** merged Dependabot PRs #1–#5 (`actions/checkout` 7, `actions/setup-node` 7, `@types/node` 26.6.12, ESLint 10.17.0, TypeScript 7.1.2). TypeScript 7 runs `tsc`; ESLint loads the TypeScript 6 API through npm aliases (`typescript` → `@typescript/typescript6` 6.0.2, `@typescript/native` → `typescript@7.1.2`). Raised the Node.js minimum to 20.19 for ESLint 10. CI run 52107417304 passed.
 - **Hydration fix:** replaced environment-dependent `Intl.Segmenter` word counting with one explicit Unicode word pattern. This fixes a React hydration mismatch in Markdown Preview (server and browser counted different words in the sample). Added a regression unit test.
 - **Design revert:** reverted the design refresh (commits `84795fe` and `08351af`) in commit `8b096b7` because the refreshed look felt more AI-made. Restored the earlier fonts, palette, home page, tool pages, docs screenshots, and the 84-test Playwright suite, unchanged from `13be730`. Local checks passed (84 Playwright tests, no retries), and CI run [52133819725](https://github.com/fakten60-svg/OpenKit/actions/runs/52133819725) passed lint, typecheck, unit tests, build, and E2E.
+- **White light theme:** changed the light theme page background from cream `#f4f4ef` back to white `#ffffff`. Neutral gray surfaces and borders, a white header overlay, a white `theme-color`, and white icon strokes match it. The green accent, Geist fonts, layout, and dark theme are unchanged. Recaptured the eight light-mode screenshots from the production build.
+- **Release 1.1.1:** bumped the version to 1.1.1 in `package.json` and `package-lock.json`; moved the `[Unreleased]` notes into a `[1.1.1] - 2026-12-27` entry in `CHANGELOG.md` (white light theme, Playwright E2E, dependency updates, hydration fix); updated release references in `README.md`, `SECURITY.md`, `OPEN_SOURCE_READINESS.md`, and `docs/launch-drafts.md`. Local checks passed (lint, typecheck, 20 test files / 148 tests, 0 audit vulnerabilities, 26-page build, 84 Playwright tests in 2.6 min with no retries) and CI run [52143133401](https://github.com/fakten60-svg/OpenKit/actions/runs/52143133401) passed on commit `39d50d8`.
 
 ## Remaining tasks and external blockers
 
@@ -55,7 +57,7 @@ This file is a handoff record for maintainers and for any later automated sessio
    - Follow `docs/DEPLOYMENT.md`. Set `NEXT_PUBLIC_SITE_URL` in the host before the production build.
    - After deployment, verify every item in the post-deployment checklist, then add the verified URL to `README.md`, `docs/DEPLOYMENT.md`, and `src/lib/site.ts` if desired.
 2. **GitHub maintenance (owner action, no API token in workspace).**
-   - Create release `v1.1.0` with notes from `CHANGELOG.md`; the code is pushed and CI is green.
+   - Create release `v1.1.1` with notes from `CHANGELOG.md`; the code is pushed and CI is green.
    - Add repository topics for discoverability and a homepage URL after deployment. The description is already set.
    - Enable GitHub private vulnerability reporting, as described in `SECURITY.md`, and add branch protection for `main` if desired.
 3. **Claude for Open Source (blocked by eligibility, not code).**
@@ -109,6 +111,6 @@ Useful file locations:
 
 ## Next immediate steps
 
-1. Create the `v1.1.0` GitHub release from `CHANGELOG.md`.
+1. Create the `v1.1.1` GitHub release from `CHANGELOG.md`.
 2. Deploy with the owner's hosting account and set `NEXT_PUBLIC_SITE_URL`.
 3. Verify the public URL with the deployment checklist, then record it in the docs and post the launch drafts only where community rules allow and after owner approval.
