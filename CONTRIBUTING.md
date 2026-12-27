@@ -35,11 +35,11 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npx playwright install chromium   # first time on a new machine
+npx playwright install chromium firefox   # first time on a new machine
 npm run test:e2e
 ```
 
-All checks must pass. GitHub Actions runs lint, typecheck, unit tests, the production build, and the Playwright end-to-end tests on pushes to `main` and on pull requests. CI installs Chromium with `--with-deps` before running `npm run test:e2e`. You can run `npm run check` for lint, typecheck, unit tests, and build; run `npm run test:e2e` after the build. On Linux, use `npx playwright install --with-deps chromium` if the browser cannot start because system libraries are missing.
+All checks must pass. GitHub Actions runs lint, typecheck, unit tests, the production build, and the Playwright end-to-end tests in Chromium and Firefox on pushes to `main` and on pull requests. CI installs Chromium and Firefox with `--with-deps` before running `npm run test:e2e`. You can run `npm run check` for lint, typecheck, unit tests, and build; run `npm run test:e2e` after the build. On Linux, use `npx playwright install --with-deps chromium firefox` if the browsers cannot start because system libraries are missing.
 
 ## Project conventions
 
@@ -63,7 +63,7 @@ All checks must pass. GitHub Actions runs lint, typecheck, unit tests, the produ
 - Use real `<label>` elements or `aria-label` attributes for inputs. Keep controls usable with a keyboard.
 - Preserve visible focus styles and respect reduced-motion preferences.
 - Test changes in both light and dark themes and at mobile widths (around 390 px) as well as desktop widths.
-- Add or update Playwright coverage in `e2e/` when you change a main tool flow, the command palette, home search, or the mobile layout.
+- Add or update Playwright coverage in `e2e/` when you change a tool flow, the command palette, home search, or the mobile layout.
 - Do not use fake buttons or placeholder actions. If a control is visible, it must work.
 - Prefer concrete sample data and clear, short interface text.
 
@@ -86,7 +86,7 @@ DevKit currently ships 20 tools. Counts in the interface, metadata, and docs are
 4. **Register the tool.** Add a lazy import for the slug in `src/components/tools/tool-loader.tsx`. If you need a new icon, add it to `ToolIconName` in `src/lib/tools.ts` and map it in `src/components/tools/tool-icons.tsx`.
 5. **Check the details.** Make sure the tool has validation, error handling, copy or download actions where useful, and works on mobile and in both themes. Test realistic, unusual, and invalid input.
 6. **Update the docs.** Add the tool to the table in `README.md` and to the test counts there. Update `CHANGELOG.md` under the next release. If a tool is replaced or removed, update all references.
-7. **Run the checks.** Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and `npm run test:e2e` (after installing Chromium), then try the tool in a browser with the development server. Add an end-to-end test for the tool in `e2e/tools.spec.ts` if it is a main flow.
+7. **Run the checks.** Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and `npm run test:e2e` (after installing Chromium and Firefox), then try the tool in a browser with the development server. Add an end-to-end test for the tool in `e2e/tools.spec.ts` to keep all tools covered.
 
 New tools should fit one of the existing categories (`data`, `encode`, `generate`, `text`) or explain why a new category is needed.
 

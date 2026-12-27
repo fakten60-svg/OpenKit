@@ -8,9 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Playwright 1.66 end-to-end tests in `e2e/` for the home search and category filters, command palette keyboard and focus behavior, 12 main tool flows, and a 390 × 844 mobile layout. Downloads, validation errors, empty states, error alerts, and Markdown sanitization are checked in Chromium.
-- `npm run test:e2e` and `playwright.config.ts`. The tests run against the production build on port 3100, with desktop Chromium and mobile Chromium projects.
-- CI now installs Chromium with system dependencies, runs the end-to-end tests after the production build, and uploads the Playwright report and test results when a run fails.
+- Playwright 1.66 end-to-end tests in `e2e/` for the home search and category filters, command palette keyboard and focus behavior, all 20 tool flows, and a 390 × 844 mobile layout. Downloads, validation errors, empty states, error alerts, and Markdown sanitization are checked in Chromium and Firefox.
+- `npm run test:e2e` and `playwright.config.ts`. The tests run against the production build on port 3100, with desktop and mobile viewport projects for Chromium and Firefox (56 tests total).
+- CI now installs Chromium and Firefox with system dependencies, runs the end-to-end tests after the production build, and uploads the Playwright report and test results when a run fails.
 
 ### Fixed
 

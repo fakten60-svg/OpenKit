@@ -14,11 +14,11 @@ This file is a handoff record for maintainers and for any later automated sessio
 | Lint (`npm run lint`) | Pass | ESLint 9 flat config with `eslint-config-next` (Core Web Vitals + TypeScript). No rules disabled. |
 | Typecheck (`npm run typecheck`) | Pass | `tsc --noEmit`, strict TypeScript. |
 | Unit tests (`npm test`) | Pass | 20 test files, 148 tests. |
-| End-to-end tests (`npm run test:e2e`) | Pass locally | 20 Playwright tests in Chromium (desktop plus a 390 × 844 mobile project) passed, including a 2× repeated run (40/40). Covers home search, command palette, 12 main tools, and mobile layout. |
-| Playwright E2E in CI | Pass | CI run [52032348702](https://github.com/fakten60-svg/OpenKit/actions/runs/52032348702) on commit `616d0a1` passed. Install Playwright Chromium and Run end-to-end tests both succeeded; report upload is skipped on success. |
+| End-to-end tests (`npm run test:e2e`) | Pass locally | 56 Playwright tests in Chromium and Firefox (desktop plus 390 × 844 mobile projects for each browser) passed in local CI mode (2 workers, 56/56). Covers home search, command palette, all 20 tools, and mobile layout. |
+| Playwright E2E in CI | Pending push | Workflow extended to install Chromium and Firefox. CI verification for the extended suite is pending. |
 | Production build (`npm run build`) | Pass | 26 static pages generated: home, 20 tool pages, icon, robots.txt, sitemap.xml, and the not-found route. |
 | Dependency audit (`npm audit`) | Pass | 0 known vulnerabilities. Safe transitive overrides are in `package.json`. |
-| Browser verification | Pass | All 20 tools were exercised manually in a browser against the production build, including error and empty states. The automated Playwright suite now covers 12 of those tools plus home search, command palette, focus return, downloads, sanitization, and mobile overflow at 390 px. |
+| Browser verification | Pass | All 20 tools were exercised manually in a browser against the production build, including error and empty states. The automated Playwright suite now covers all 20 tools plus home search, command palette, focus return, downloads, sanitization, and mobile overflow at 390 px in Chromium and Firefox. |
 | Production server | Running locally | `http://127.0.0.1:3000` serves the current `.next` build in this workspace only. This is not a public URL. |
 | GitHub push and CI | Pass | E2E commit `616d0a1` is on `main`; CI run [52032348702](https://github.com/fakten60-svg/OpenKit/actions/runs/52032348702) passed lint, typecheck, unit tests, build, and Playwright E2E. A follow-up docs commit records this result. |
 | Dependabot pull requests | 5 open | PRs #1–#5 were opened automatically after the first push: major bumps for `actions/checkout`, `actions/setup-node`, `@types/node`, TypeScript, and ESLint. None are merged; review compatibility before merging. |
@@ -43,7 +43,7 @@ This file is a handoff record for maintainers and for any later automated sessio
 - **Version:** bumped to 1.1.0, description updated, lockfile synced.
 - **Release push:** commit `379515a` pushed to `main` on 2026-12-26; remote `refs/heads/main` matched locally; GitHub Actions CI (lint, typecheck, tests, build) passed in run 52027986673.
 - **Screenshots:** all 10 existing screenshots plus 2 new tool screenshots were recaptured from the current production build and reviewed.
-- **Playwright E2E:** added `playwright.config.ts`, `e2e/` specs and helpers, the `test:e2e` script, Playwright 1.66 dev dependency, CI browser install and E2E step, report artifacts on failure, and documentation updates. Verified 20 Chromium tests pass locally (including a 2× repeated run and a local CI-mode run) and in GitHub Actions run 52032348702.
+- **Playwright E2E:** added `playwright.config.ts`, `e2e/` specs and helpers, the `test:e2e` script, Playwright 1.66 dev dependency, CI browser install and E2E step, report artifacts on failure, and documentation updates. The suite was extended to all 20 tools and to Firefox desktop and mobile viewport projects. Verified 56 Chromium and Firefox tests pass locally in CI mode.
 - **Hydration fix:** replaced environment-dependent `Intl.Segmenter` word counting with one explicit Unicode word pattern. This fixes a React hydration mismatch in Markdown Preview (server and browser counted different words in the sample). Added a regression unit test.
 
 ## Remaining tasks and external blockers
@@ -63,7 +63,7 @@ This file is a handoff record for maintainers and for any later automated sessio
 4. **Launch communication (needs owner approval).**
    - Drafts are in `docs/launch-drafts.md`. Nothing has been posted or sent.
 5. **Optional follow-up development.**
-   - Extend Playwright coverage to the remaining 8 tools and add another browser engine (Firefox or WebKit) if needed.
+   - Add WebKit coverage if it is needed; Chromium and Firefox are covered now.
    - Add a real public URL and Open Graph preview image once the domain is known.
    - Publish reusable logic as packages only if there is genuine external demand.
 
@@ -73,7 +73,7 @@ This file is a handoff record for maintainers and for any later automated sessio
 - `sitemap.xml` is empty unless `NEXT_PUBLIC_SITE_URL` is set at build time. This is documented in `docs/DEPLOYMENT.md`.
 - The JWT Decoder does not verify signatures. MD5 and SHA-1 are legacy hashes. The HTML Entity Decoder covers numeric references and a curated set of common named entities; unknown names stay unchanged. These limits are documented in the README and in the tools.
 - No Content-Security-Policy header is set by default. `SECURITY.md` explains the tradeoff and how to add one at the proxy.
-- The CI workflow runs lint, typecheck, unit tests, production build, and Playwright E2E tests in Chromium. E2E does not cover the remaining 8 tools or Firefox and WebKit.
+- The CI workflow runs lint, typecheck, unit tests, production build, and Playwright E2E tests in Chromium and Firefox. E2E covers all 20 tools, the home search, the command palette, and the mobile viewport. WebKit is not tested.
 - Playwright E2E tests need a production build first. `npm run check` does not include E2E; run `npm run build` and then `npm run test:e2e`.
 - No code coverage threshold is enforced.
 
@@ -83,7 +83,7 @@ This file is a handoff record for maintainers and for any later automated sessio
 npm ci
 npm run check          # lint, typecheck, unit tests, production build
 npm run test:e2e       # Playwright tests; requires the build from `npm run build`
-npx playwright install chromium   # first run on a new machine
+npx playwright install chromium firefox   # first run on a new machine
 npm run dev            # local development on http://localhost:3000
 npm run build && npm run start -- --hostname 0.0.0.0 --port 3000
 npm audit

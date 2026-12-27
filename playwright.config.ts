@@ -31,9 +31,26 @@ export default defineConfig({
       testIgnore: /mobile\.spec\.ts/,
     },
     {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] },
+      testIgnore: /mobile\.spec\.ts/,
+    },
+    {
       name: "mobile-chromium",
       use: {
         ...devices["Desktop Chrome"],
+        viewport: { width: 390, height: 844 },
+        screen: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+      },
+      testMatch: /mobile\.spec\.ts/,
+    },
+    {
+      name: "mobile-firefox",
+      use: {
+        ...devices["Desktop Firefox"],
         viewport: { width: 390, height: 844 },
         screen: { width: 390, height: 844 },
         deviceScaleFactor: 2,
