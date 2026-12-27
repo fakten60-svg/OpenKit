@@ -61,7 +61,7 @@ Every tool runs locally in your browser. There are no accounts, no uploads, no t
 - **Fast search** — filter tools by name, description, or keyword on the home page, or press `Cmd/Ctrl + K` anywhere for the command palette.
 - **Responsive and accessible** — works on phones, tablets, and desktops. Includes keyboard shortcuts, visible focus rings, ARIA live regions, labels, reduced-motion support, and focus restoration when the command palette closes.
 - **Static and fast** — the home page and all 20 tool pages are statically generated. Tool interfaces are code-split with `next/dynamic`.
-- **Tested and linted** — the core logic has 147 Vitest unit tests across 20 test files. TypeScript runs in strict mode, and ESLint checks Next.js Core Web Vitals and TypeScript rules.
+- **Tested and linted** — the core logic has 148 Vitest unit tests across 20 test files. Playwright covers main tool flows, the command palette, and the mobile layout in Chromium. TypeScript runs in strict mode, and ESLint checks Next.js Core Web Vitals and TypeScript rules.
 - **Open source** — released under the MIT License. Contributions are welcome.
 
 ## Tools
@@ -109,8 +109,8 @@ Please report security issues privately as described in [SECURITY.md](SECURITY.m
 | Styling | Tailwind CSS 4.3 with a custom design system in `src/app/globals.css` |
 | UI and icons | [Lucide](https://lucide.dev) icons, Geist Sans and Geist Mono fonts, `next-themes` for light and dark mode |
 | Tool libraries | `marked` + `isomorphic-dompurify` (Markdown), `qrcode` (QR codes), `js-beautify` (HTML), `csso` (CSS), `terser` (JavaScript), `@noble/hashes` (hashing) |
-| Quality | ESLint 9 with `eslint-config-next`, strict TypeScript, [Vitest](https://vitest.dev) 5.1 |
-| CI | GitHub Actions (lint, typecheck, tests, production build on Node 22) |
+| Quality | ESLint 9 with `eslint-config-next`, strict TypeScript, [Vitest](https://vitest.dev) 5.1, [Playwright](https://playwright.dev) 1.66 |
+| CI | GitHub Actions (lint, typecheck, unit tests, production build, and Playwright E2E on Node 22) |
 
 All tool libraries run on the client. No server API routes are used. Newer tools such as Diff Checker, Text Case Converter, Color Converter, Unix Permissions Converter, and HTML Entity Encoder / Decoder are written as dependency-free TypeScript modules.
 
@@ -155,7 +155,8 @@ The production server starts on [http://localhost:3000](http://localhost:3000) b
 | `npm run typecheck` | Run the TypeScript compiler in check-only mode (`tsc --noEmit`). |
 | `npm test` | Run the Vitest unit tests once. |
 | `npm run test:watch` | Run Vitest in watch mode while developing. |
-| `npm run check` | Run lint, typecheck, tests, and production build in order. |
+| `npm run test:e2e` | Run the Playwright browser tests against the production build on port 3100. Run `npm run build` first. |
+| `npm run check` | Run lint, typecheck, unit tests, and production build in order. |
 
 ### Environment variables
 
@@ -200,14 +201,17 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npx playwright install chromium   # first time on a new machine
+npm run test:e2e
 ```
 
 - `npm run lint` runs ESLint 9 with the Next.js Core Web Vitals and TypeScript rules.
 - `npm run typecheck` verifies strict TypeScript types.
-- `npm test` runs **20 test files with 147 tests** covering JSON formatting and validation, UUIDs, Base64, QR options, regex, Markdown sanitization, HTML formatting, CSS and JavaScript minification, JWT decoding, timestamps, URL encoding, word counts, hashing, text case conversion, line diffing, color parsing and contrast math, Unix permissions, HTML entities, and tool search.
+- `npm test` runs **20 test files with 148 tests** covering JSON formatting and validation, UUIDs, Base64, QR options, regex, Markdown sanitization, HTML formatting, CSS and JavaScript minification, JWT decoding, timestamps, URL encoding, word counts, hashing, text case conversion, line diffing, color parsing and contrast math, Unix permissions, HTML entities, and tool search.
 - `npm run build` verifies the production bundle and static generation of the home page, all 20 tool pages, and metadata routes.
+- `npm run test:e2e` runs **20 Playwright tests** in Chromium against the production build. It starts the server on `http://127.0.0.1:3100` automatically, after `npm run build`. The tests cover the home search and category filters, command palette keyboard and focus behavior, 12 main tools (JSON Formatter, JSON Validator, Base64, JWT Decoder, Markdown Preview, QR Code Generator, Regex Tester, Hash Generator, Diff Checker, Color Converter, Text Case Converter, and Unix Permissions Converter), and a 390 × 844 mobile layout. Downloads, validation errors, empty states, and Markdown sanitization are checked. On Linux, use `npx playwright install --with-deps chromium` if the browser cannot start because system libraries are missing. E2E coverage is Chromium only; Firefox and WebKit are not tested.
 
-The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs these four checks on every push to `main` and on pull requests.
+The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, the unit tests, the production build, and the Playwright E2E tests on every push to `main` and on pull requests. CI installs Chromium with system dependencies before the E2E step and uploads the Playwright report and test results when a run fails.
 
 ## Deployment
 
@@ -240,6 +244,12 @@ The GitHub Actions workflow only checks code quality. It does not deploy the app
 │   ├── DEPLOYMENT.md
 │   ├── launch-drafts.md
 │   └── screenshots/
+├── e2e/
+│   ├── command-palette.spec.ts
+│   ├── helpers.ts
+│   ├── home.spec.ts
+│   ├── mobile.spec.ts
+│   └── tools.spec.ts
 ├── src/
 │   ├── app/
 │   │   ├── globals.css          # Theme tokens, design system, animations
@@ -278,6 +288,7 @@ The GitHub Actions workflow only checks code quality. It does not deploy the app
 ├── next.config.ts
 ├── package.json
 ├── package-lock.json
+├── playwright.config.ts
 ├── tsconfig.json
 └── vitest.config.mts
 ```

@@ -4,6 +4,19 @@ All notable changes to DevKit are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Playwright 1.66 end-to-end tests in `e2e/` for the home search and category filters, command palette keyboard and focus behavior, 12 main tool flows, and a 390 × 844 mobile layout. Downloads, validation errors, empty states, error alerts, and Markdown sanitization are checked in Chromium.
+- `npm run test:e2e` and `playwright.config.ts`. The tests run against the production build on port 3100, with desktop Chromium and mobile Chromium projects.
+- CI now installs Chromium with system dependencies, runs the end-to-end tests after the production build, and uploads the Playwright report and test results when a run fails.
+
+### Fixed
+
+- Word counting now uses one explicit Unicode word pattern on the server and in the browser. `Intl.Segmenter` returned different counts in Node and Chromium, which caused a React hydration mismatch in the Markdown Preview sample. Word Counter and Markdown Preview now show the same counts on the server and after hydration.
+- Added a unit test for deterministic word counting (20 test files, 148 tests).
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

@@ -34,6 +34,7 @@
 - [ ] `npm run typecheck` passes.
 - [ ] `npm test` passes.
 - [ ] `npm run build` passes.
+- [ ] `npm run test:e2e` passes against the production build, or the change does not touch a flow covered by `e2e/`.
 - [ ] I tested the changed behavior in a browser (development or production build).
 - [ ] New tool logic has unit tests, and the tool is registered in `src/lib/tools.ts` and `src/components/tools/tool-loader.tsx` (if adding a tool).
 - [ ] Tools still run fully in the browser, with no new network calls, accounts, uploads, or tracking.

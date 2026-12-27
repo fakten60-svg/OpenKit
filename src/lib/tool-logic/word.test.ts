@@ -13,6 +13,19 @@ describe("Word counter logic", () => {
     expect(getWords("DevKit makes tools.")).toEqual(["DevKit", "makes", "tools"]);
   });
 
+  it("uses one deterministic word pattern for symbols, hyphens, and apostrophes", () => {
+    expect(getWords("well-known don't stop a_b c—d")).toEqual([
+      "well-known",
+      "don't",
+      "stop",
+      "a",
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(countWords("const greet = (name) => `Hello, ${name}!`;")).toBe(5);
+  });
+
   it("analyzes words, characters, sentences, paragraphs, and lines", () => {
     const stats = analyzeText(SAMPLE);
     expect(stats.words).toBe(16);

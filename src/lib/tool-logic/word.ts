@@ -15,7 +15,10 @@ export interface KeywordCount {
   count: number;
 }
 
-const FALLBACK_WORD_PATTERN = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
+// Use one explicit pattern on the server and in the browser. Intl.Segmenter
+// depends on the runtime ICU data and can return different counts in each
+// environment, which causes hydration mismatches.
+const WORD_PATTERN = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
 
 const STOP_WORDS = new Set([
   "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are",
@@ -35,17 +38,7 @@ const STOP_WORDS = new Set([
 
 export function getWords(text: string): string[] {
   if (!text) return [];
-
-  if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
-    const segmenter = new Intl.Segmenter(undefined, { granularity: "word" });
-    const words: string[] = [];
-    for (const segment of segmenter.segment(text)) {
-      if (segment.isWordLike) words.push(segment.segment);
-    }
-    return words;
-  }
-
-  return text.match(FALLBACK_WORD_PATTERN) ?? [];
+  return text.match(WORD_PATTERN) ?? [];
 }
 
 export function countWords(text: string): number {
