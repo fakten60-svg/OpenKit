@@ -8,7 +8,7 @@ As of 2026-12-26, this repository has **not been deployed** from the development
 
 ## Requirements
 
-- Node.js 20.9 or newer. Node.js 22 LTS is recommended and pinned in `.nvmrc`.
+- Node.js 20.19 or newer. Node.js 22 LTS is recommended and pinned in `.nvmrc`.
 - npm 10 or newer.
 - A host that supports Next.js 16.5 (Vercel is the reference target) or a Node.js server that can run `npm run start`.
 

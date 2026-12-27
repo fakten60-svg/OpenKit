@@ -7,7 +7,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-127a55.svg" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Next.js-16.5-black?logo=nextdotjs&logoColor=white" alt="Next.js 16.5" />
     <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19" />
-    <img src="https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white" alt="TypeScript 5.9" />
+    <img src="https://img.shields.io/badge/TypeScript-7.1-3178c6?logo=typescript&logoColor=white" alt="TypeScript 7.1" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-4.3-06b6d4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3" />
   </p>
 </div>
@@ -105,11 +105,11 @@ Please report security issues privately as described in [SECURITY.md](SECURITY.m
 
 | Area | Choices |
 | --- | --- |
-| Framework | [Next.js 16.5](https://nextjs.org) (App Router, Turbopack), React 19.3, TypeScript 5.9 |
+| Framework | [Next.js 16.5](https://nextjs.org) (App Router, Turbopack), React 19.3, TypeScript 7.1 (`tsc` 7.1.2) |
 | Styling | Tailwind CSS 4.3 with a custom design system in `src/app/globals.css` |
 | UI and icons | [Lucide](https://lucide.dev) icons, Geist Sans and Geist Mono fonts, `next-themes` for light and dark mode |
 | Tool libraries | `marked` + `isomorphic-dompurify` (Markdown), `qrcode` (QR codes), `js-beautify` (HTML), `csso` (CSS), `terser` (JavaScript), `@noble/hashes` (hashing) |
-| Quality | ESLint 9 with `eslint-config-next`, strict TypeScript, [Vitest](https://vitest.dev) 5.1, [Playwright](https://playwright.dev) 1.66 |
+| Quality | ESLint 10 with `eslint-config-next`, strict TypeScript, [Vitest](https://vitest.dev) 5.1, [Playwright](https://playwright.dev) 1.66 |
 | CI | GitHub Actions (lint, typecheck, unit tests, production build, and Playwright E2E on Node 22) |
 
 All tool libraries run on the client. No server API routes are used. Newer tools such as Diff Checker, Text Case Converter, Color Converter, Unix Permissions Converter, and HTML Entity Encoder / Decoder are written as dependency-free TypeScript modules.
@@ -118,7 +118,7 @@ All tool libraries run on the client. No server API routes are used. Newer tools
 
 ### Prerequisites
 
-- **Node.js** 20.9 or newer. Node 22 LTS is recommended and pinned in `.nvmrc`.
+- **Node.js** 20.19 or newer. Node 22 LTS is recommended and pinned in `.nvmrc`.
 - **npm** 10 or newer.
 
 ### Run locally
@@ -205,8 +205,8 @@ npx playwright install chromium firefox webkit   # first time on a new machine
 npm run test:e2e
 ```
 
-- `npm run lint` runs ESLint 9 with the Next.js Core Web Vitals and TypeScript rules.
-- `npm run typecheck` verifies strict TypeScript types.
+- `npm run lint` runs ESLint 10 with the Next.js Core Web Vitals and TypeScript rules.
+- `npm run typecheck` runs `tsc --noEmit` with TypeScript 7.1.2 and strict types. `eslint-config-next` 16.5 does not support TypeScript 7 yet, so `typescript` is aliased to `@typescript/typescript6` for the TypeScript 6 API that ESLint loads, and TypeScript 7 is installed as `@typescript/native` (the `tsc` binary).
 - `npm test` runs **20 test files with 148 tests** covering JSON formatting and validation, UUIDs, Base64, QR options, regex, Markdown sanitization, HTML formatting, CSS and JavaScript minification, JWT decoding, timestamps, URL encoding, word counts, hashing, text case conversion, line diffing, color parsing and contrast math, Unix permissions, HTML entities, and tool search.
 - `npm run build` verifies the production bundle and static generation of the home page, all 20 tool pages, and metadata routes.
 - `npm run test:e2e` runs **84 Playwright tests** (28 per browser) in Chromium, Firefox, and WebKit against the production build. It starts the server on `http://127.0.0.1:3100` automatically, after `npm run build`. Each browser has a desktop project and a 390 × 844 mobile viewport project. The tests cover the home search and category filters, command palette keyboard and focus behavior, all 20 tools, and the mobile layout. Downloads, validation errors, empty states, and Markdown sanitization are checked. On Linux, use `npx playwright install --with-deps chromium firefox webkit` if the browsers cannot start because system libraries are missing. WebKit is Playwright's build of the Safari engine.

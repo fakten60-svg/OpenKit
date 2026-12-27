@@ -12,6 +12,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `npm run test:e2e` and `playwright.config.ts`. The tests run against the production build on port 3100, with desktop and mobile viewport projects for Chromium, Firefox, and WebKit (84 tests total).
 - CI now installs Chromium, Firefox, and WebKit with system dependencies, runs the end-to-end tests after the production build, and uploads the Playwright report and test results when a run fails.
 
+### Changed
+
+- Updated dependencies through Dependabot pull requests: `@types/node` 26.6.12, ESLint 10.17.0, TypeScript 7.1.2, `actions/checkout` 7, and `actions/setup-node` 7.
+- `npm run typecheck` now runs TypeScript 7.1.2. `eslint-config-next` 16.5.3 does not support TypeScript 7 yet, so `typescript` is aliased to `@typescript/typescript6` 6.0.2 for the TypeScript 6 API that ESLint loads, and TypeScript 7 is installed as `@typescript/native` (the `tsc` binary).
+- Raised the Node.js requirement to 20.19 or newer for ESLint 10. Node 22 LTS remains recommended.
+
 ### Fixed
 
 - Word counting now uses one explicit Unicode word pattern on the server and in the browser. `Intl.Segmenter` returned different counts in Node and Chromium, which caused a React hydration mismatch in the Markdown Preview sample. Word Counter and Markdown Preview now show the same counts on the server and after hydration.

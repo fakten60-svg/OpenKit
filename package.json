@@ -51,7 +51,7 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=20.19.0"
   },
   "overrides": {
     "editorconfig": "^4.0.3",

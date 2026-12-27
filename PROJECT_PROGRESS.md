@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-27
 **Repository:** https://github.com/fakten60-svg/OpenKit
 **Default branch:** `main`
-**Current release:** 1.1.0 (20 tools); code is pushed to `main` as `379515a`, GitHub release not yet created
+**Current release:** 1.1.0 (20 tools); code is pushed to `main`, GitHub release not yet created
 
 This file is a handoff record for maintainers and for any later automated session. It states what is verified and what is still open.
 
@@ -11,8 +11,8 @@ This file is a handoff record for maintainers and for any later automated sessio
 
 | Check | Result | Notes |
 | --- | --- | --- |
-| Lint (`npm run lint`) | Pass | ESLint 9 flat config with `eslint-config-next` (Core Web Vitals + TypeScript). No rules disabled. |
-| Typecheck (`npm run typecheck`) | Pass | `tsc --noEmit`, strict TypeScript. |
+| Lint (`npm run lint`) | Pass | ESLint 10 flat config with `eslint-config-next` (Core Web Vitals + TypeScript). No rules disabled. ESLint loads the TypeScript 6.0.2 API through the `typescript` alias (`@typescript/typescript6`). |
+| Typecheck (`npm run typecheck`) | Pass | `tsc --noEmit` with TypeScript 7.1.2 (`@typescript/native`), strict TypeScript. |
 | Unit tests (`npm test`) | Pass | 20 test files, 148 tests. |
 | End-to-end tests (`npm run test:e2e`) | Pass | 84 Playwright tests in Chromium, Firefox, and WebKit (desktop plus 390 × 844 mobile projects for each browser) passed locally in CI mode (2 workers, 84/84) and in GitHub Actions run 52090520453. Covers home search, command palette, all 20 tools, and mobile layout. |
 | Playwright E2E in CI | Pass | CI run [52090520453](https://github.com/fakten60-svg/OpenKit/actions/runs/52090520453) on commit `3f3535e` passed. Install Playwright browsers (Chromium, Firefox, and WebKit) and Run end-to-end tests both succeeded; report upload is skipped on success. |
@@ -21,7 +21,7 @@ This file is a handoff record for maintainers and for any later automated sessio
 | Browser verification | Pass | All 20 tools were exercised manually in a browser against the production build, including error and empty states. The automated Playwright suite now covers all 20 tools plus home search, command palette, focus return, downloads, sanitization, and mobile overflow at 390 px in Chromium, Firefox, and WebKit. |
 | Production server | Running locally | `http://127.0.0.1:3000` serves the current `.next` build in this workspace only. This is not a public URL. |
 | GitHub push and CI | Pass | WebKit E2E commit `3f3535e` is on `main`; CI run [52090520453](https://github.com/fakten60-svg/OpenKit/actions/runs/52090520453) passed lint, typecheck, unit tests, build, and Playwright E2E in Chromium, Firefox, and WebKit. A follow-up docs commit records this result. |
-| Dependabot pull requests | 5 open | PRs #1–#5 were opened automatically after the first push: major bumps for `actions/checkout`, `actions/setup-node`, `@types/node`, TypeScript, and ESLint. None are merged; review compatibility before merging. |
+| Dependabot pull requests | 0 open | PRs #1–#5 merged: `actions/setup-node` 7, `actions/checkout` 7, `@types/node` 26.6.12, ESLint 10.17.0, and TypeScript 7.1.2. TypeScript 7 runs `tsc`; ESLint uses the TypeScript 6 API through npm aliases (`@typescript/native` for `tsc` 7.1.2, `typescript` for `@typescript/typescript6` 6.0.2). |
 | Public deployment | **Not done** | No hosting credentials are available in the workspace. |
 | GitHub release | **Not created** | No GitHub API token or `gh` CLI is available in the workspace. The owner must create `v1.1.0` now that the code is pushed and CI is green. |
 
@@ -54,7 +54,6 @@ This file is a handoff record for maintainers and for any later automated sessio
    - After deployment, verify every item in the post-deployment checklist, then add the verified URL to `README.md`, `docs/DEPLOYMENT.md`, and `src/lib/site.ts` if desired.
 2. **GitHub maintenance (owner action, no API token in workspace).**
    - Create release `v1.1.0` with notes from `CHANGELOG.md`; the code is pushed and CI is green.
-   - Review Dependabot PRs #1–#5. They are major-version bumps (ESLint 10, TypeScript 7, `@types/node` 26, `actions/checkout` 7, `actions/setup-node` 7). Merge only after checking that `eslint-config-next` 16 supports ESLint 10 and that Next.js 16.5 supports TypeScript 7; otherwise close or pin to compatible versions.
    - Add repository topics for discoverability and a homepage URL after deployment. The description is already set.
    - Enable GitHub private vulnerability reporting, as described in `SECURITY.md`, and add branch protection for `main` if desired.
 3. **Claude for Open Source (blocked by eligibility, not code).**
@@ -108,6 +107,6 @@ Useful file locations:
 
 ## Next immediate steps
 
-1. Create the `v1.1.0` GitHub release from `CHANGELOG.md`, and review the five open Dependabot PRs.
+1. Create the `v1.1.0` GitHub release from `CHANGELOG.md`.
 2. Deploy with the owner's hosting account and set `NEXT_PUBLIC_SITE_URL`.
 3. Verify the public URL with the deployment checklist, then record it in the docs and post the launch drafts only where community rules allow and after owner approval.

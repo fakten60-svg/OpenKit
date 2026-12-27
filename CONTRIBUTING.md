@@ -16,7 +16,7 @@ By taking part in this project, you agree to follow the [Code of Conduct](CODE_O
 
 Requirements:
 
-- Node.js 20.9 or newer (Node 22 LTS is recommended and pinned in `.nvmrc`)
+- Node.js 20.19 or newer (Node 22 LTS is recommended and pinned in `.nvmrc`)
 - npm 10 or newer
 
 ```bash
