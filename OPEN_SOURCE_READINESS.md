@@ -77,7 +77,7 @@ Applicants under this track should explain the project's ecosystem significance 
 | Repository topics / homepage | none / none |
 | Packaged distribution | Not published to npm or another package registry |
 | Runtime backend or data collection | None; client-side Next.js app |
-| Quality checks | Lint, strict typecheck, 148 Vitest tests, production build, 56 Playwright E2E tests in Chromium and Firefox (all 20 tools), CI passing on commit `fafd2dc` |
+| Quality checks | Lint, strict typecheck, 148 Vitest tests, production build, 84 Playwright E2E tests in Chromium, Firefox, and WebKit (all 20 tools); CI verification of the WebKit suite is pending |
 | Deployment | Not deployed; no public URL |
 
 ### 3.1 General requirements

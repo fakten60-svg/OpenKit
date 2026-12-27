@@ -26,7 +26,7 @@ test.describe("Tool flows", () => {
     await expect(page.getByText("Invalid JSON").first()).toBeVisible();
   });
 
-  test("JSON Validator shows structure stats and error locations", async ({ page }) => {
+  test("JSON Validator shows structure stats and parser errors", async ({ page }) => {
     await openApp(page, "/tools/json-validator");
 
     const input = page.getByLabel("JSON to validate");
@@ -48,7 +48,8 @@ test.describe("Tool flows", () => {
     await input.fill('{"ok": true,');
     const alert = page.locator('main [role="alert"]');
     await expect(alert).toContainText("Invalid JSON");
-    await expect(alert).toContainText(/Line \d+/);
+    await expect(alert).toContainText("Parser message");
+    await expect(alert).toContainText(/JSON Parse error|property name/i);
     await expect(page.getByText("What to check")).toBeVisible();
 
     await input.fill("");

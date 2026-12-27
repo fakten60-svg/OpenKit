@@ -61,7 +61,7 @@ Every tool runs locally in your browser. There are no accounts, no uploads, no t
 - **Fast search** — filter tools by name, description, or keyword on the home page, or press `Cmd/Ctrl + K` anywhere for the command palette.
 - **Responsive and accessible** — works on phones, tablets, and desktops. Includes keyboard shortcuts, visible focus rings, ARIA live regions, labels, reduced-motion support, and focus restoration when the command palette closes.
 - **Static and fast** — the home page and all 20 tool pages are statically generated. Tool interfaces are code-split with `next/dynamic`.
-- **Tested and linted** — the core logic has 148 Vitest unit tests across 20 test files. Playwright covers all 20 tool flows, the home search, the command palette, and the mobile layout in Chromium and Firefox. TypeScript runs in strict mode, and ESLint checks Next.js Core Web Vitals and TypeScript rules.
+- **Tested and linted** — the core logic has 148 Vitest unit tests across 20 test files. Playwright covers all 20 tool flows, the home search, the command palette, and the mobile layout in Chromium, Firefox, and WebKit. TypeScript runs in strict mode, and ESLint checks Next.js Core Web Vitals and TypeScript rules.
 - **Open source** — released under the MIT License. Contributions are welcome.
 
 ## Tools
@@ -201,7 +201,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npx playwright install chromium firefox   # first time on a new machine
+npx playwright install chromium firefox webkit   # first time on a new machine
 npm run test:e2e
 ```
 
@@ -209,9 +209,9 @@ npm run test:e2e
 - `npm run typecheck` verifies strict TypeScript types.
 - `npm test` runs **20 test files with 148 tests** covering JSON formatting and validation, UUIDs, Base64, QR options, regex, Markdown sanitization, HTML formatting, CSS and JavaScript minification, JWT decoding, timestamps, URL encoding, word counts, hashing, text case conversion, line diffing, color parsing and contrast math, Unix permissions, HTML entities, and tool search.
 - `npm run build` verifies the production bundle and static generation of the home page, all 20 tool pages, and metadata routes.
-- `npm run test:e2e` runs **56 Playwright tests** (28 per browser) in Chromium and Firefox against the production build. It starts the server on `http://127.0.0.1:3100` automatically, after `npm run build`. Each browser has a desktop project and a 390 × 844 mobile viewport project. The tests cover the home search and category filters, command palette keyboard and focus behavior, all 20 tools, and the mobile layout. Downloads, validation errors, empty states, and Markdown sanitization are checked. On Linux, use `npx playwright install --with-deps chromium firefox` if the browsers cannot start because system libraries are missing. WebKit is not tested.
+- `npm run test:e2e` runs **84 Playwright tests** (28 per browser) in Chromium, Firefox, and WebKit against the production build. It starts the server on `http://127.0.0.1:3100` automatically, after `npm run build`. Each browser has a desktop project and a 390 × 844 mobile viewport project. The tests cover the home search and category filters, command palette keyboard and focus behavior, all 20 tools, and the mobile layout. Downloads, validation errors, empty states, and Markdown sanitization are checked. On Linux, use `npx playwright install --with-deps chromium firefox webkit` if the browsers cannot start because system libraries are missing. WebKit is Playwright's build of the Safari engine.
 
-The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, the unit tests, the production build, and the Playwright E2E tests on every push to `main` and on pull requests. CI installs Chromium and Firefox with system dependencies before the E2E step and uploads the Playwright report and test results when a run fails.
+The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, the unit tests, the production build, and the Playwright E2E tests on every push to `main` and on pull requests. CI installs Chromium, Firefox, and WebKit with system dependencies before the E2E step and uploads the Playwright report and test results when a run fails.
 
 ## Deployment
 

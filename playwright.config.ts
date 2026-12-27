@@ -36,6 +36,11 @@ export default defineConfig({
       testIgnore: /mobile\.spec\.ts/,
     },
     {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+      testIgnore: /mobile\.spec\.ts/,
+    },
+    {
       name: "mobile-chromium",
       use: {
         ...devices["Desktop Chrome"],
@@ -51,6 +56,18 @@ export default defineConfig({
       name: "mobile-firefox",
       use: {
         ...devices["Desktop Firefox"],
+        viewport: { width: 390, height: 844 },
+        screen: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+      },
+      testMatch: /mobile\.spec\.ts/,
+    },
+    {
+      name: "mobile-webkit",
+      use: {
+        ...devices["Desktop Safari"],
         viewport: { width: 390, height: 844 },
         screen: { width: 390, height: 844 },
         deviceScaleFactor: 2,
