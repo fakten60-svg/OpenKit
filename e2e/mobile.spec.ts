@@ -13,7 +13,7 @@ test.describe("Mobile layout", () => {
   test("home shows the tool directory and opens a tool without horizontal overflow", async ({ page }) => {
     await openApp(page, "/");
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Less busywork");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Twenty tools");
     await expect(page.locator("#tool-grid a.tool-card")).toHaveCount(20);
     await expect(page.locator('header button[aria-label="Search tools"]:visible')).toHaveCount(1);
     await expectNoHorizontalOverflow(page);

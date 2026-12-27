@@ -17,10 +17,11 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "@noble/hashes": "^2.5.1",
     "clsx": "^2.1.1",
     "csso": "^5.0.5",
-    "geist": "^1.10.0",
     "isomorphic-dompurify": "^4.10.0",
     "js-beautify": "^2.0.3",
     "lucide-react": "^1.96.0",

@@ -9,17 +9,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - Playwright 1.66 end-to-end tests in `e2e/` for the home search and category filters, command palette keyboard and focus behavior, all 20 tool flows, and a 390 × 844 mobile layout. Downloads, validation errors, empty states, error alerts, and Markdown sanitization are checked in Chromium, Firefox, and WebKit.
-- `npm run test:e2e` and `playwright.config.ts`. The tests run against the production build on port 3100, with desktop and mobile viewport projects for Chromium, Firefox, and WebKit (84 tests total).
+- `npm run test:e2e` and `playwright.config.ts`. The tests run against the production build on port 3100, with desktop and mobile viewport projects for Chromium, Firefox, and WebKit (87 tests total).
+- A live JSON Formatter demo in the home hero. It uses the same `formatJson` logic as the tool and is covered by a Playwright test.
 - CI now installs Chromium, Firefox, and WebKit with system dependencies, runs the end-to-end tests after the production build, and uploads the Playwright report and test results when a run fails.
 
 ### Changed
 
+- Refreshed the visual design to remove generic template patterns. IBM Plex Sans and IBM Plex Mono (self-hosted through Fontsource) replace Geist, a cobalt palette replaces the green and cream theme, and the tool list is a ruled two-column index instead of a grid of cards. The home hero shows a live JSON Formatter demo built on the real tool logic instead of static code art. Removed background grids, blur glows, floating cards, entrance animations, and uppercase section labels across the home page, tool pages, command palette, footer, and 404 page. Documentation screenshots were recaptured.
+- Replaced the `geist` package with `@fontsource-variable/ibm-plex-sans` and `@fontsource/ibm-plex-mono`.
 - Updated dependencies through Dependabot pull requests: `@types/node` 26.6.12, ESLint 10.17.0, TypeScript 7.1.2, `actions/checkout` 7, and `actions/setup-node` 7.
 - `npm run typecheck` now runs TypeScript 7.1.2. `eslint-config-next` 16.5.3 does not support TypeScript 7 yet, so `typescript` is aliased to `@typescript/typescript6` 6.0.2 for the TypeScript 6 API that ESLint loads, and TypeScript 7 is installed as `@typescript/native` (the `tsc` binary).
 - Raised the Node.js requirement to 20.19 or newer for ESLint 10. Node 22 LTS remains recommended.
 
 ### Fixed
 
+- `eslint.config.mjs` now ignores Playwright output folders (`test-results/`, `playwright-report/`, `blob-report/`) so local test artifacts do not add lint noise.
 - Word counting now uses one explicit Unicode word pattern on the server and in the browser. `Intl.Segmenter` returned different counts in Node and Chromium, which caused a React hydration mismatch in the Markdown Preview sample. Word Counter and Markdown Preview now show the same counts on the server and after hydration.
 - Added a unit test for deterministic word counting (20 test files, 148 tests).
 
