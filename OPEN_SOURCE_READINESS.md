@@ -77,7 +77,7 @@ Applicants under this track should explain the project's ecosystem significance 
 | Repository topics / homepage | none / none |
 | Packaged distribution | Not published to npm or another package registry |
 | Runtime backend or data collection | None; client-side Next.js app |
-| Quality checks | Lint, strict typecheck, 147 Vitest tests, production build, CI passing on commit `379515a` (v1.1.0 code release) |
+| Quality checks | Lint, strict typecheck, 148 Vitest tests, production build, Playwright Chromium E2E tests, CI passing on commit `616d0a1` |
 | Deployment | Not deployed; no public URL |
 
 ### 3.1 General requirements
@@ -148,7 +148,7 @@ The owner's GitHub account (created 2026-09-19) reaches two years around 2028-09
    - Search GitHub for merged PRs authored in other repositories in the last 12 months.
    - Confirm age, residence, and that no Anthropic employment or close-relation conflict exists.
 2. **Finish project release readiness.**
-   - Create a `v1.1.0` GitHub release with the notes from `CHANGELOG.md`. The 1.1.0 code is pushed to `main` as `379515a`, and CI run 52027986673 passed.
+   - Create a `v1.1.0` GitHub release with the notes from `CHANGELOG.md`. The latest code commit on `main` is `616d0a1` (Playwright E2E coverage plus a Markdown hydration fix), and CI run 52032348702 passed with the E2E suite.
    - Add GitHub topics for discoverability and a repository homepage URL after deployment. A repository description is already set.
    - Deploy publicly and record the verified URL in `README.md` and `docs/DEPLOYMENT.md`. Set `NEXT_PUBLIC_SITE_URL`.
    - Enable GitHub private vulnerability reporting if it is available for the repository.
