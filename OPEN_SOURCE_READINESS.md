@@ -148,7 +148,7 @@ The owner's GitHub account (created 2026-09-19) reaches two years around 2028-09
    - Search GitHub for merged PRs authored in other repositories in the last 12 months.
    - Confirm age, residence, and that no Anthropic employment or close-relation conflict exists.
 2. **Finish project release readiness.**
-   - Create a `v1.1.0` GitHub release with the notes from `CHANGELOG.md`. The latest code is on `main`, and CI passes lint, typecheck, unit tests, build, and the E2E suite (see `PROJECT_PROGRESS.md` for the latest commit and run).
+   - Create a `v1.1.1` GitHub release with the notes from `CHANGELOG.md`. The latest code is on `main`, and CI passes lint, typecheck, unit tests, build, and the E2E suite (see `PROJECT_PROGRESS.md` for the latest commit and run).
    - Add GitHub topics for discoverability and a repository homepage URL after deployment. A repository description is already set.
    - Deploy publicly and record the verified URL in `README.md` and `docs/DEPLOYMENT.md`. Set `NEXT_PUBLIC_SITE_URL`.
    - Enable GitHub private vulnerability reporting if it is available for the repository.

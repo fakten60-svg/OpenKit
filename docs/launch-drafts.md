@@ -6,7 +6,7 @@
 
 1. Deploy the site and verify it is publicly reachable. Put the real URL in the drafts where marked.
 2. Set `NEXT_PUBLIC_SITE_URL` to the final URL and redeploy, so Open Graph tags and `sitemap.xml` are correct.
-3. Confirm CI is green on `main` and create a `v1.1.0` release with the notes from `CHANGELOG.md`.
+3. Confirm CI is green on `main` and create a `v1.1.1` release with the notes from `CHANGELOG.md`.
 4. Add relevant GitHub repository topics such as `developer-tools`, `nextjs`, `typescript`, `privacy`, `open-source`, `browser-tools`.
 5. Enable GitHub private vulnerability reporting in the repository Security settings if available.
 6. Re-read `SECURITY.md` and the README limits so every claim you make matches the implementation.

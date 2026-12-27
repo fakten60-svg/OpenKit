@@ -83,7 +83,7 @@ npm test
 npm run build
 ```
 
-At the time of the 1.1.0 release, `npm audit` reported zero known vulnerabilities. That result can change as new advisories are published. Dependabot is configured to open update pull requests.
+At the time of the 1.1.1 release, `npm audit` reported zero known vulnerabilities. That result can change as new advisories are published. Dependabot is configured to open update pull requests.
 
 ## Reporting privacy concerns
 

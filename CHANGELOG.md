@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-27
+
 ### Added
 
 - Playwright 1.66 end-to-end tests in `e2e/` for the home search and category filters, command palette keyboard and focus behavior, all 20 tool flows, and a 390 × 844 mobile layout. Downloads, validation errors, empty states, error alerts, and Markdown sanitization are checked in Chromium, Firefox, and WebKit.
@@ -14,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- The light theme now uses a white page background with neutral gray surfaces and a white header. The green accent, Geist fonts, and layout are unchanged.
 - Updated dependencies through Dependabot pull requests: `@types/node` 26.6.12, ESLint 10.17.0, TypeScript 7.1.2, `actions/checkout` 7, and `actions/setup-node` 7.
 - `npm run typecheck` now runs TypeScript 7.1.2. `eslint-config-next` 16.5.3 does not support TypeScript 7 yet, so `typescript` is aliased to `@typescript/typescript6` 6.0.2 for the TypeScript 6 API that ESLint loads, and TypeScript 7 is installed as `@typescript/native` (the `tsc` binary).
 - Raised the Node.js requirement to 20.19 or newer for ESLint 10. Node 22 LTS remains recommended.

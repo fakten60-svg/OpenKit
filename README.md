@@ -97,7 +97,7 @@ Every tool runs locally in your browser. There are no accounts, no uploads, no t
 - **Careful rendering.** React escapes tool output. The Markdown preview sanitizes raw HTML with DOMPurify before rendering it; it is the only place that uses `dangerouslySetInnerHTML`.
 - **Honest limits.** The JWT Decoder does not verify signatures. MD5 and SHA-1 are labeled as legacy hashes. The HTML Entity Decoder handles numeric references and a curated set of common named entities; unknown names stay unchanged. See [Notes and limits](#notes-and-limits).
 - **Security headers.** `next.config.ts` sets `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy` headers. A Content-Security-Policy is not set by default; see [SECURITY.md](SECURITY.md) for details and hosting options.
-- **Dependency checks.** `npm audit` reported zero known vulnerabilities at the 1.1.0 release. Dependabot keeps dependencies and GitHub Actions up to date.
+- **Dependency checks.** `npm audit` reported zero known vulnerabilities at the 1.1.1 release. Dependabot keeps dependencies and GitHub Actions up to date.
 
 Please report security issues privately as described in [SECURITY.md](SECURITY.md). Do not include secrets or personal data in public issues.
 
@@ -226,7 +226,7 @@ The GitHub Actions workflow only checks code quality. It does not deploy the app
 
 ## Release notes and roadmap
 
-- See [CHANGELOG.md](CHANGELOG.md) for the 1.1.0 release notes (five new tools, ESLint, security fixes, documentation) and the 1.0.0 initial release.
+- See [CHANGELOG.md](CHANGELOG.md) for the 1.1.1 release notes (white light theme, Playwright end-to-end tests, dependency updates, hydration fix), the 1.1.0 release notes (five new tools, ESLint, security fixes, documentation), and the 1.0.0 initial release.
 - See [OPEN_SOURCE_READINESS.md](OPEN_SOURCE_READINESS.md) for a factual assessment against the Claude for Open Source program.
 - See [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) for the latest audit, verification results, and remaining work.
 - Launch post drafts live in [docs/launch-drafts.md](docs/launch-drafts.md). They are unpublished drafts for the maintainer to review.
