@@ -6,31 +6,10 @@ test.describe("Home page", () => {
     await openApp(page, "/");
 
     await expect(page).toHaveTitle(/DevKit — 20 free developer tools/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Twenty tools");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Less busywork");
     await expect(page.locator("#tool-grid a.tool-card")).toHaveCount(20);
     await expect(page.locator("#tool-grid")).toContainText("Diff Checker");
     await expect(page.locator("#tool-grid")).toContainText("Color Converter");
-  });
-
-  test("formats JSON in the live demo on the home page", async ({ page }) => {
-    await openApp(page, "/");
-
-    const input = page.getByLabel("Try the JSON Formatter");
-    const output = page.locator("#quick-json-output");
-
-    await expect(input).toBeVisible();
-    await expect(output).toContainText('"tools": 20');
-    await expect(page.getByText("Formatted in your browser")).toBeVisible();
-
-    await input.fill('{"b":2,"a":1}');
-    await expect(output).toContainText('"a": 1');
-
-    await input.fill("{oops");
-    await expect(page.getByText("Invalid JSON", { exact: true })).toBeVisible();
-    await expect(output).not.toContainText('"a": 1');
-
-    await input.fill("");
-    await expect(page.getByText("Waiting for JSON")).toBeVisible();
   });
 
   test("filters tools by search and category, and supports the slash shortcut", async ({ page }) => {

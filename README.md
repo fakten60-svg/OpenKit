@@ -14,7 +14,7 @@
 
 DevKit is a fast, private, open-source toolkit for everyday developer tasks. It gives you 20 focused tools in one clean workspace: format and validate JSON, generate UUIDs and QR codes, encode and decode text, test regular expressions, preview Markdown, format HTML, minify CSS and JavaScript, inspect JWTs, convert timestamps and colors, compare texts, convert text case and Unix permissions, count words, and hash text.
 
-Every tool runs locally in your browser. There are no accounts, no uploads, and no tracking. The project lives in the [OpenKit](https://github.com/fakten60-svg/OpenKit) repository.
+Every tool runs locally in your browser. There are no accounts, no uploads, no tracking, and no limits. The project lives in the [OpenKit](https://github.com/fakten60-svg/OpenKit) repository.
 
 ## Screenshots
 
@@ -107,7 +107,7 @@ Please report security issues privately as described in [SECURITY.md](SECURITY.m
 | --- | --- |
 | Framework | [Next.js 16.5](https://nextjs.org) (App Router, Turbopack), React 19.3, TypeScript 7.1 (`tsc` 7.1.2) |
 | Styling | Tailwind CSS 4.3 with a custom design system in `src/app/globals.css` |
-| UI and icons | [Lucide](https://lucide.dev) icons, IBM Plex Sans and IBM Plex Mono fonts (self-hosted through [Fontsource](https://fontsource.org)), `next-themes` for light and dark mode |
+| UI and icons | [Lucide](https://lucide.dev) icons, Geist Sans and Geist Mono fonts, `next-themes` for light and dark mode |
 | Tool libraries | `marked` + `isomorphic-dompurify` (Markdown), `qrcode` (QR codes), `js-beautify` (HTML), `csso` (CSS), `terser` (JavaScript), `@noble/hashes` (hashing) |
 | Quality | ESLint 10 with `eslint-config-next`, strict TypeScript, [Vitest](https://vitest.dev) 5.1, [Playwright](https://playwright.dev) 1.66 |
 | CI | GitHub Actions (lint, typecheck, unit tests, production build, and Playwright E2E on Node 22) |
@@ -209,7 +209,7 @@ npm run test:e2e
 - `npm run typecheck` runs `tsc --noEmit` with TypeScript 7.1.2 and strict types. `eslint-config-next` 16.5 does not support TypeScript 7 yet, so `typescript` is aliased to `@typescript/typescript6` for the TypeScript 6 API that ESLint loads, and TypeScript 7 is installed as `@typescript/native` (the `tsc` binary).
 - `npm test` runs **20 test files with 148 tests** covering JSON formatting and validation, UUIDs, Base64, QR options, regex, Markdown sanitization, HTML formatting, CSS and JavaScript minification, JWT decoding, timestamps, URL encoding, word counts, hashing, text case conversion, line diffing, color parsing and contrast math, Unix permissions, HTML entities, and tool search.
 - `npm run build` verifies the production bundle and static generation of the home page, all 20 tool pages, and metadata routes.
-- `npm run test:e2e` runs **87 Playwright tests** (29 per browser) in Chromium, Firefox, and WebKit against the production build. It starts the server on `http://127.0.0.1:3100` automatically, after `npm run build`. Each browser has a desktop project and a 390 × 844 mobile viewport project. The tests cover the home search, category filters, and live JSON demo, command palette keyboard and focus behavior, all 20 tools, and the mobile layout. Downloads, validation errors, empty states, and Markdown sanitization are checked. On Linux, use `npx playwright install --with-deps chromium firefox webkit` if the browsers cannot start because system libraries are missing. WebKit is Playwright's build of the Safari engine.
+- `npm run test:e2e` runs **84 Playwright tests** (28 per browser) in Chromium, Firefox, and WebKit against the production build. It starts the server on `http://127.0.0.1:3100` automatically, after `npm run build`. Each browser has a desktop project and a 390 × 844 mobile viewport project. The tests cover the home search and category filters, command palette keyboard and focus behavior, all 20 tools, and the mobile layout. Downloads, validation errors, empty states, and Markdown sanitization are checked. On Linux, use `npx playwright install --with-deps chromium firefox webkit` if the browsers cannot start because system libraries are missing. WebKit is Playwright's build of the Safari engine.
 
 The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, typecheck, the unit tests, the production build, and the Playwright E2E tests on every push to `main` and on pull requests. CI installs Chromium, Firefox, and WebKit with system dependencies before the E2E step and uploads the Playwright report and test results when a run fails.
 
@@ -252,7 +252,7 @@ The GitHub Actions workflow only checks code quality. It does not deploy the app
 │   └── tools.spec.ts
 ├── src/
 │   ├── app/
-│   │   ├── globals.css          # Theme tokens and design system
+│   │   ├── globals.css          # Theme tokens, design system, animations
 │   │   ├── icon.svg
 │   │   ├── layout.tsx           # Metadata, fonts, header, footer, command palette
 │   │   ├── not-found.tsx
@@ -261,7 +261,7 @@ The GitHub Actions workflow only checks code quality. It does not deploy the app
 │   │   ├── sitemap.ts
 │   │   └── tools/[slug]/page.tsx # Static tool page shell
 │   ├── components/
-│   │   ├── home/                # Hero, live JSON demo, tool directory, privacy section
+│   │   ├── home/                # Hero, hero art, tool directory, why DevKit
 │   │   ├── tools/               # 20 tool interfaces and shared tool-page sections
 │   │   ├── ui/                  # Button, segmented control, select, switch
 │   │   ├── command-palette.tsx

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { siteConfig } from "@/lib/site";
-import { tools } from "@/lib/tools";
 
 const POPULAR_TOOLS = [
   { slug: "json-formatter", name: "JSON Formatter" },
@@ -21,7 +20,7 @@ const PROJECT_LINKS = [
 ];
 
 const linkClass =
-  "inline-flex items-center gap-1 rounded-sm text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60";
+  "inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-sm";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -35,14 +34,16 @@ export function SiteFooter() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               {siteConfig.shortDescription}
             </p>
-            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[10.5px] tracking-wide text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-              No cookies and no trackers
+              No cookies · No trackers
             </p>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold text-foreground">Popular tools</h2>
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              Popular tools
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {POPULAR_TOOLS.map((tool) => (
                 <li key={tool.slug}>
@@ -55,7 +56,9 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold text-foreground">Project</h2>
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              Project
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {PROJECT_LINKS.map((link) => (
                 <li key={link.label}>
@@ -76,7 +79,7 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} DevKit contributors. Released under the MIT License.</p>
-          <p>{tools.length} tools. Each one runs on your device.</p>
+          <p className="font-mono text-[11px]">Built for developers, everywhere.</p>
         </div>
       </div>
     </footer>

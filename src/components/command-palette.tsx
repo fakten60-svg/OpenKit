@@ -154,13 +154,13 @@ export function CommandPalette() {
         aria-label="Close search"
         tabIndex={-1}
         onClick={close}
-        className="absolute inset-0 cursor-default animate-fade-in bg-black/45 dark:bg-black/70"
+        className="absolute inset-0 cursor-default bg-black/45 backdrop-blur-sm animate-fade-in dark:bg-black/65"
       />
 
       <div
         ref={panelRef}
         onKeyDown={handlePanelKeyDown}
-        className="relative w-full max-w-xl overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_64px_-24px_rgba(0,0,0,0.45)] animate-pop-in"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_32px_90px_-20px_rgba(0,0,0,0.5)] animate-pop-in"
       >
         <div className="flex items-center gap-3 border-b border-border px-4">
           <Search className="h-[18px] w-[18px] shrink-0 text-muted" aria-hidden="true" />
@@ -202,7 +202,7 @@ export function CommandPalette() {
         >
           {results.length === 0 ? (
             <div className="flex flex-col items-center px-6 py-10 text-center">
-              <span className="grid h-11 w-11 place-items-center rounded-lg border border-border bg-surface-2 text-muted">
+              <span className="grid h-11 w-11 place-items-center rounded-xl border border-border bg-surface-2 text-muted">
                 <SearchX className="h-5 w-5" aria-hidden="true" />
               </span>
               <p className="mt-4 text-sm font-medium text-foreground">
@@ -239,16 +239,11 @@ export function CommandPalette() {
                   }}
                   onClick={() => goToTool(tool.slug)}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/60",
+                    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/60",
                     selected ? "bg-surface-2" : "hover:bg-surface-2/60",
                   )}
                 >
-                  <span
-                    className={cn(
-                      "grid h-8 w-8 shrink-0 place-items-center",
-                      selected ? "text-accent" : "text-muted",
-                    )}
-                  >
+                  <span className="icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-lg">
                     <ToolIcon name={tool.icon} className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
